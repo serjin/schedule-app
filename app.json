@@ -12,7 +12,9 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "name": "일정",
+      "shortName": "일정"
     },
     "plugins": [
       "expo-router",
@@ -20,7 +22,8 @@
       "@react-native-community/datetimepicker"
     ],
     "experiments": {
-      "typedRoutes": false
+      "typedRoutes": false,
+      "baseUrl": "/schedule-app"
     }
   }
 }

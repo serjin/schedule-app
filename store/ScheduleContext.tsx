@@ -1,4 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import inboxFile from '@/data/inbox.json';
 import myFile from '@/data/mytodo.json';
@@ -67,10 +69,42 @@ export function ScheduleProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data)).catch(() => {});
   }, [data]);
 
-  // 파일 내용이 바뀌면 (Claude가 새로 써 주면) 자동으로 다시 읽힘
+  // 할 일 파일 내용
+  // - Expo Go: 맥북 폴더 파일이 바뀌면 자동으로 다시 읽힘
+  // - 링크(웹) 버전: 열 때마다, 그리고 다시 화면에 돌아올 때마다 깃허브에 올라간 최신 파일을 받아 옴
+  const [myText, setMyText] = useState<string>(myFile.text);
+  const [etsyText, setEtsyText] = useState<string>(inboxFile.text);
+  useEffect(() => setMyText(myFile.text), [myFile.text]);
+  useEffect(() => setEtsyText(inboxFile.text), [inboxFile.text]);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const base = (Constants.expoConfig?.experiments as { baseUrl?: string } | undefined)?.baseUrl ?? '';
+    const load = async () => {
+      for (const [name, set] of [
+        ['mytodo', setMyText],
+        ['inbox', setEtsyText],
+      ] as const) {
+        try {
+          const res = await fetch(`${base}/data/${name}.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (typeof json?.text === 'string') set(json.text);
+        } catch {
+          // 인터넷이 안 되면 들고 있던 내용 그대로 씀
+        }
+      }
+    };
+    load();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+
   const inbox = useMemo(
-    () => [...parseInbox(myFile.text, 'mine'), ...parseInbox(inboxFile.text, 'etsy')],
-    [myFile.text, inboxFile.text],
+    () => [...parseInbox(myText, 'mine'), ...parseInbox(etsyText, 'etsy')],
+    [myText, etsyText],
   );
   const allEvents = useMemo(() => {
     const fileEvents: ScheduleEvent[] = inbox

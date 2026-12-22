@@ -1,6 +1,6 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { createElement, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, CATEGORY, CATEGORY_ORDER, type Category } from '@/constants/theme';
@@ -160,10 +160,32 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
+// 링크(웹) 버전: 브라우저 기본 날짜·시간 선택기 (아이폰 사파리에서는 휠 선택기가 뜸)
+function WebInput({ type, value, onChange }: { type: 'date' | 'time'; value: string; onChange: (v: string) => void }) {
+  return createElement('input', {
+    type,
+    value,
+    step: type === 'time' ? 600 : undefined,
+    onChange: (e: { target: { value: string } }) => e.target.value && onChange(e.target.value),
+    style: {
+      backgroundColor: C.card,
+      border: `1px solid ${C.line}`,
+      borderRadius: 12,
+      padding: '12px 14px',
+      fontSize: 16,
+      color: C.text,
+      fontFamily: 'inherit',
+      width: '100%',
+      boxSizing: 'border-box',
+      minHeight: 50,
+    },
+  });
+}
+
 // 날짜 고르기: 폰에서는 iOS 날짜 선택, 웹 미리보기에서는 글자 입력
 function DateRow({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   if (Platform.OS === 'web') {
-    return <TextInput value={value} onChangeText={onChange} style={s.input} />;
+    return <WebInput type="date" value={value} onChange={onChange} />;
   }
   return (
     <View style={s.pickerBox}>
@@ -182,7 +204,7 @@ function DateRow({ value, onChange }: { value: string; onChange: (v: string) => 
 // 시간 고르기
 function TimeRow({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   if (Platform.OS === 'web') {
-    return <TextInput value={value} onChangeText={onChange} style={s.input} />;
+    return <WebInput type="time" value={value} onChange={onChange} />;
   }
   return (
     <View style={[s.pickerBox, { justifyContent: 'center' }]}>
