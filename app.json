@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Schedule",
+    "slug": "schedule-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "scheduleapp",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.serjin.schedule"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
