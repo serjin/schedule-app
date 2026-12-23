@@ -24,11 +24,15 @@ head = (
     '<meta name="apple-mobile-web-app-capable" content="yes">'
     '<meta name="mobile-web-app-capable" content="yes">'
     '<meta name="apple-mobile-web-app-title" content="일정">'
-    '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+    # 맨 위 시계 줄 자리까지 네이비로 (사파리 위쪽 흰 안개 방지)
+    '<style>html,body{background-color:#2E4368;}</style>'
     '<meta name="theme-color" content="#2E4368">'
     '<link rel="apple-touch-icon" href="/schedule-app/apple-touch-icon.png">'
 )
 s = s.replace('</head>', head + '</head>', 1)
+# 화면을 시계 줄 밑까지 쓰고, 그 높이만큼은 앱이 알아서 비워 둠 (safe-area)
+s = s.replace('initial-scale=1, shrink-to-fit=no', 'initial-scale=1, shrink-to-fit=no, viewport-fit=cover', 1)
 import re
 s = re.sub(r'<title>.*?</title>', '<title>일정</title>', s, count=1, flags=re.S)
 open(p, 'w', encoding='utf-8').write(s)
