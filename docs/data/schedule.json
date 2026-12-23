@@ -1,0 +1,761 @@
+{
+ "note": "수업·공연·업무 일정. 앱이 열 때마다 이 파일을 읽음. 각 일정의 id는 절대 겹치거나 바뀌면 안 됨 (앱에서 고친 기록이 id로 연결됨).",
+ "holidays": {
+  "2026-12-25": "성탄절",
+  "2027-01-01": "신정"
+ },
+ "events": [
+  {
+   "id": "e1",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-15",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e2",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-15",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e3",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-15",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e4",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-15",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e5",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-16",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e6",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-16",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e7",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-16",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e8",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2026-12-16",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e9",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-17",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e10",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-17",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e11",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-17",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e12",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-17",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e13",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-18",
+   "start": "09:30",
+   "end": "13:00"
+  },
+  {
+   "id": "e14",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-18",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e15",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-18",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e16",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-21",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e17",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-21",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e18",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-21",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e19",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2026-12-21",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e20",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-22",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e21",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-22",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e22",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-22",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e23",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-22",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e24",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-23",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e25",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-23",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e26",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-23",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e27",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2026-12-23",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e28",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-24",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e29",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-24",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e30",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-24",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e31",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-24",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e32",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-28",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e33",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-28",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e34",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-28",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e35",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2026-12-28",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e36",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-29",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e37",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-29",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e38",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-29",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e39",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-29",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e40",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-30",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e41",
+   "title": "피그마",
+   "category": "class",
+   "date": "2026-12-30",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e42",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-30",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e43",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2026-12-30",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e44",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-31",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e45",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2026-12-31",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e46",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2026-12-31",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e47",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2026-12-31",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e48",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-04",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e49",
+   "title": "피그마",
+   "category": "class",
+   "date": "2027-01-04",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e50",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-04",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e51",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2027-01-04",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e52",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-05",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e53",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2027-01-05",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e54",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-05",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e55",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-05",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e56",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-06",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e57",
+   "title": "피그마",
+   "category": "class",
+   "date": "2027-01-06",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e58",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-06",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e59",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2027-01-06",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e60",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-07",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e61",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2027-01-07",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e62",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-07",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e63",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-07",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e64",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-08",
+   "start": "09:30",
+   "end": "13:00"
+  },
+  {
+   "id": "e65",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-08",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e66",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-11",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e67",
+   "title": "피그마",
+   "category": "class",
+   "date": "2027-01-11",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e68",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-11",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e69",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2027-01-11",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e70",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-12",
+   "start": "09:30",
+   "end": "11:30"
+  },
+  {
+   "id": "e71",
+   "title": "웹포트폴리오",
+   "category": "class",
+   "date": "2027-01-12",
+   "start": "11:30",
+   "end": "14:30"
+  },
+  {
+   "id": "e72",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-12",
+   "start": "15:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e73",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-12",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e74",
+   "title": "교무업무",
+   "category": "work",
+   "date": "2027-01-13",
+   "start": "12:00",
+   "end": "13:00"
+  },
+  {
+   "id": "e75",
+   "title": "피그마",
+   "category": "class",
+   "date": "2027-01-13",
+   "start": "13:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e76",
+   "title": "바이브 (월~목)",
+   "category": "class",
+   "date": "2027-01-13",
+   "start": "16:00",
+   "end": "18:00"
+  },
+  {
+   "id": "e77",
+   "title": "바이브 (월·수)",
+   "category": "class",
+   "date": "2027-01-13",
+   "start": "19:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e78",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-17",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e79",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-19",
+   "start": "19:00",
+   "end": "21:00"
+  },
+  {
+   "id": "e80",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-23",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e81",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-25",
+   "start": "14:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e82",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-27",
+   "start": "14:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e83",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2026-12-31",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e84",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-02",
+   "start": "19:00",
+   "end": "21:00"
+  },
+  {
+   "id": "e85",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-03",
+   "start": "14:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e86",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-05",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e87",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-08",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e88",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-10",
+   "start": "14:00",
+   "end": "16:00"
+  },
+  {
+   "id": "e89",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-14",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e90",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-16",
+   "start": "19:00",
+   "end": "21:00"
+  },
+  {
+   "id": "e91",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-17",
+   "start": "18:00",
+   "end": "20:00"
+  },
+  {
+   "id": "e92",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-19",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e93",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-22",
+   "start": "20:00",
+   "end": "22:00"
+  },
+  {
+   "id": "e94",
+   "title": "풍월주",
+   "category": "show",
+   "date": "2027-01-23",
+   "start": "19:00",
+   "end": "21:00"
+  }
+ ]
+}

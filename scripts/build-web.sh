@@ -2,11 +2,13 @@
 # 링크(웹) 버전 만들기 → docs/ 폴더 (GitHub Pages가 여기서 보여 줌)
 set -e
 cd "$(dirname "$0")/.."
-rm -rf docs
-npx expo export --platform web --output-dir docs
-# 할 일 파일: 앱이 열 때마다 여기서 최신 내용을 읽어 감
-mkdir -p docs/data
-cp data/inbox.json data/mytodo.json docs/data/
+# docs/data (일정·할 일 파일)는 앱이 열 때마다 읽어 가는 원본이라 지우지 않음
+# → 다른 폴더(web-build)에 만든 다음, docs/data만 남기고 나머지를 바꿔 넣음
+rm -rf web-build
+npx expo export --platform web --output-dir web-build
+find docs -mindepth 1 -maxdepth 1 ! -name data -exec rm -rf {} +
+cp -R web-build/. docs/
+rm -rf web-build
 # GitHub Pages는 node_modules라는 이름의 폴더를 보여 주지 않음 → 아이콘 글꼴이 안 뜸
 # 그래서 assets/node_modules → assets/nm 으로 옮기고 코드 안 주소도 같이 바꿈
 if [ -d docs/assets/node_modules ]; then
