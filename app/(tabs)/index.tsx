@@ -118,16 +118,13 @@ export default function TodayScreen() {
             })}
           </View>
 
-          {/* 할 일: 내 할 일 / 엣시 따로 */}
-          <SectionTitle title={`${label} 할 일`} right={`${mineDone} / ${mineList.length + todayTodos.length}`} />
-          {todayTodos.length + mineList.length === 0 ? (
-            <Empty text="할 일이 없어요" />
+          {/* 할 일: 엣시 먼저, 그 아래 내 할 일 */}
+          <SectionTitle title="엣시" right={`${etsyDone} / ${etsyList.length}`} />
+          {etsyList.length === 0 ? (
+            <Empty text="엣시 할 일이 없어요" />
           ) : (
             <View style={{ gap: 8 }}>
-              {todayTodos.map((t) => (
-                <TodoRow key={t.id} todo={t} onPress={() => toggleTodo(t.id)} />
-              ))}
-              {mineList.map(({ it, done }) => (
+              {etsyList.map(({ it, done }) => (
                 <TodoRow
                   key={it.key}
                   todo={{ title: it.text, done }}
@@ -138,12 +135,15 @@ export default function TodayScreen() {
             </View>
           )}
 
-          <SectionTitle title="엣시" right={`${etsyDone} / ${etsyList.length}`} />
-          {etsyList.length === 0 ? (
-            <Empty text="엣시 할 일이 없어요" />
+          <SectionTitle title={`${label} 할 일`} right={`${mineDone} / ${mineList.length + todayTodos.length}`} />
+          {todayTodos.length + mineList.length === 0 ? (
+            <Empty text="할 일이 없어요" />
           ) : (
             <View style={{ gap: 8 }}>
-              {etsyList.map(({ it, done }) => (
+              {todayTodos.map((t) => (
+                <TodoRow key={t.id} todo={t} onPress={() => toggleTodo(t.id)} />
+              ))}
+              {mineList.map(({ it, done }) => (
                 <TodoRow
                   key={it.key}
                   todo={{ title: it.text, done }}
