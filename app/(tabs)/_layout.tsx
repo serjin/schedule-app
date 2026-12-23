@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 import { C } from '@/constants/theme';
 
 export default function TabLayout() {
@@ -9,8 +10,13 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: C.navy,
         tabBarInactiveTintColor: '#A3A8B2',
-        tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarStyle: {
+          backgroundColor: C.card,
+          borderTopColor: C.line,
+          // 링크(웹) 버전: 아래 글자가 잘리지 않게 높이 확보 (아이폰 홈 막대 자리 포함)
+          ...(Platform.OS === 'web' ? { height: 'calc(64px + env(safe-area-inset-bottom))' as unknown as number, paddingBottom: 'calc(6px + env(safe-area-inset-bottom))' as unknown as number, paddingTop: 6 } : null),
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', lineHeight: 14, flexShrink: 0 },
       }}
     >
       <Tabs.Screen

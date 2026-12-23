@@ -7,6 +7,13 @@ npx expo export --platform web --output-dir docs
 # 할 일 파일: 앱이 열 때마다 여기서 최신 내용을 읽어 감
 mkdir -p docs/data
 cp data/inbox.json data/mytodo.json docs/data/
+# GitHub Pages는 node_modules라는 이름의 폴더를 보여 주지 않음 → 아이콘 글꼴이 안 뜸
+# 그래서 assets/node_modules → assets/nm 으로 옮기고 코드 안 주소도 같이 바꿈
+if [ -d docs/assets/node_modules ]; then
+  mv docs/assets/node_modules docs/assets/nm
+  grep -rl "assets/node_modules" docs/_expo | xargs sed -i.bak "s#assets/node_modules#assets/nm#g"
+  find docs/_expo -name "*.bak" -delete
+fi
 # _expo 폴더가 보이도록 (GitHub Pages 기본 설정이 _로 시작하는 폴더를 숨김)
 touch docs/.nojekyll
 # 홈 화면 추가용 설정
