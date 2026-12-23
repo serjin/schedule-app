@@ -26,7 +26,9 @@ head = (
     '<meta name="apple-mobile-web-app-title" content="일정">'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
     # 맨 위 시계 줄 자리까지 네이비로 (사파리 위쪽 흰 안개 방지)
-    '<style>html,body{background-color:#2E4368;}</style>'
+    '<style>html,body{background-color:#2E4368;}'
+    # 홈 화면 앱으로 열면 아이폰이 화면 높이를 시계 줄 높이만큼 짧게 잡아서 아래가 비는 문제 → 화면 전체 높이로
+    '@media (display-mode: standalone){html,body,#root{height:100vh;}}</style>'
     '<meta name="theme-color" content="#2E4368">'
     '<link rel="apple-touch-icon" href="/schedule-app/apple-touch-icon.png">'
 )
