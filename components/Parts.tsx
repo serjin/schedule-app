@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ReactNode } from 'react';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, CATEGORY, CATEGORY_ORDER } from '@/constants/theme';
 import type { ScheduleEvent, Todo } from '@/data/types';
@@ -11,11 +11,14 @@ export function openEvent(params: { id?: string; date?: string; start?: string; 
   router.push({ pathname: '/event', params });
 }
 
+// 시계 줄과 제목 사이 간격. 링크(웹) 버전은 아이폰이 시계 줄 아래를 살짝 흐리게 덮어서 더 띄움
+const TITLE_GAP = Platform.OS === 'web' ? 34 : 14;
+
 // 화면 맨 위 제목 (네이비 영역)
 export function ScreenTitle({ small, title, right }: { small?: string; title: string; right?: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[s.titleWrap, { paddingTop: insets.top + 14 }]}>
+    <View style={[s.titleWrap, { paddingTop: insets.top + TITLE_GAP }]}>
       <View style={s.titleRow}>
         <View style={{ flex: 1 }}>
           {small ? <Text style={s.titleSmall}>{small}</Text> : null}

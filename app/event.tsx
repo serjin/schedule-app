@@ -58,7 +58,7 @@ export default function EventScreen() {
   return (
     <View style={s.screen}>
       {/* 위 네이비 영역 */}
-      <View style={[s.head, { paddingTop: (Platform.OS === 'ios' ? 14 : insets.top + 14) }]}>
+      <View style={[s.head, { paddingTop: (Platform.OS === 'ios' ? 14 : Platform.OS === 'web' ? insets.top + 34 : insets.top + 14) }]}>
         <Pressable onPress={() => router.back()} hitSlop={10}>
           <Text style={s.headBtn}>취소</Text>
         </Pressable>
