@@ -47,6 +47,13 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <Ionicons name="checkbox-outline" size={22} color={color as string} />,
         }}
       />
+      <Tabs.Screen
+        name="etsy"
+        options={{
+          title: '엣시',
+          tabBarIcon: ({ color }) => <Ionicons name="storefront-outline" size={22} color={color as string} />,
+        }}
+      />
     </Tabs>
   );
 }

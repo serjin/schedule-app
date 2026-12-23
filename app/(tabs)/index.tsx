@@ -59,8 +59,10 @@ export default function TodayScreen() {
   const dayInbox = inboxOn(inbox, todayKey)
     .map((it) => ({ it, done: !!inboxDone[doneKey(it, todayKey)] }))
     .sort((a, b) => Number(a.done) - Number(b.done));
-  const totalCount = todayTodos.length + dayInbox.length;
-  const doneCount = todayTodos.filter((t) => t.done).length + dayInbox.filter((x) => x.done).length;
+  const mineList = dayInbox.filter((x) => x.it.source === 'mine');
+  const etsyList = dayInbox.filter((x) => x.it.source === 'etsy');
+  const mineDone = todayTodos.filter((t) => t.done).length + mineList.filter((x) => x.done).length;
+  const etsyDone = etsyList.filter((x) => x.done).length;
 
   const stateOf = (start: number, end: number) => {
     if (end <= nowMin) return 'past' as const;
@@ -116,20 +118,37 @@ export default function TodayScreen() {
             })}
           </View>
 
-          <SectionTitle title={`${label} 할 일`} right={`${doneCount} / ${totalCount}`} />
-          {totalCount === 0 ? (
+          {/* 할 일: 내 할 일 / 엣시 따로 */}
+          <SectionTitle title={`${label} 할 일`} right={`${mineDone} / ${mineList.length + todayTodos.length}`} />
+          {todayTodos.length + mineList.length === 0 ? (
             <Empty text="할 일이 없어요" />
           ) : (
             <View style={{ gap: 8 }}>
               {todayTodos.map((t) => (
                 <TodoRow key={t.id} todo={t} onPress={() => toggleTodo(t.id)} />
               ))}
-              {dayInbox.map(({ it, done }) => (
+              {mineList.map(({ it, done }) => (
                 <TodoRow
                   key={it.key}
                   todo={{ title: it.text, done }}
                   onPress={() => toggleInbox(doneKey(it, todayKey))}
-                  tag={inboxTag(it)}
+                  tag={inboxTag(it, false)}
+                />
+              ))}
+            </View>
+          )}
+
+          <SectionTitle title="엣시" right={`${etsyDone} / ${etsyList.length}`} />
+          {etsyList.length === 0 ? (
+            <Empty text="엣시 할 일이 없어요" />
+          ) : (
+            <View style={{ gap: 8 }}>
+              {etsyList.map(({ it, done }) => (
+                <TodoRow
+                  key={it.key}
+                  todo={{ title: it.text, done }}
+                  onPress={() => toggleInbox(doneKey(it, todayKey))}
+                  tag={inboxTag(it, false)}
                 />
               ))}
             </View>
